@@ -1,0 +1,58 @@
+:root {
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: #FFF9D2;
+  color: #1E2D47;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FFEBCC; }
+::-webkit-scrollbar-thumb { background: #8CC0EB; border-radius: 3px; }
+
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+
+/* Responsive nav helpers (ported from Tailwind-like classes used in original) */
+.hidden { display: none !important; }
+@media (min-width: 768px) {
+  .hidden.show-md-flex { display: flex !important; }
+}
+@media (max-width: 767px) {
+  .hide-on-mobile { display: none !important; }
+}
+.lg-flex-target { display: none !important; }
+@media (min-width: 1024px) {
+  .lg-flex-target { display: flex !important; }
+}
+
+/* Reveal animation base */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+button {
+  font-family: inherit;
+}
